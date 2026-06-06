@@ -16,6 +16,8 @@ startBtn.addEventListener("click", async () => {
     const stream = await navigator.mediaDevices.getUserMedia({
         audio: true
     });
+    // Hide button after click
+    startBtn.style.display = 'none';
 
     const audioContext = new AudioContext();
 
