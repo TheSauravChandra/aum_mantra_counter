@@ -1,8 +1,10 @@
 const startBtn = document.getElementById("startBtn");
 const countEl = document.getElementById("count");
 const statusEl = document.getElementById("status");
+const pingAtEl = document.getElementById("pingAt");
 
 let count = 0;
+const pingAudio = new Audio("https://raw.githubusercontent.com/TheSauravChandra/SG_Unofficial/refs/heads/main/cache/obsolete/awaz/finish.mp3");
 
 const THRESHOLD = 0.05;          // volume threshold
 const REQUIRED_SECONDS = 1;      // continuous chant duration
@@ -10,6 +12,17 @@ const RESET_THRESHOLD = 0.01;    // silence threshold
 
 let chantStartTime = null;
 let alreadyCounted = false;
+
+function maybePlayPing(currentCount) {
+    const pingAtValue = Number(pingAtEl.value);
+
+    if (pingAtValue > 0 && currentCount === pingAtValue) {
+        pingAudio.currentTime = 0;
+        pingAudio.play().catch(() => {
+            // Ignore transient playback errors.
+        });
+    }
+}
 
 startBtn.addEventListener("click", async () => {
 
@@ -70,6 +83,7 @@ startBtn.addEventListener("click", async () => {
                 count++;
 
                 countEl.innerText = count;
+                maybePlayPing(count);
 
                 alreadyCounted = true;
 
